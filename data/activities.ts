@@ -1,7 +1,28 @@
 // User-supplied student leadership, separate from the employment list.
-export const technicalActivities = {
+type TechnicalActivity = {
+  organization: string;
+  institution?: string;
+  organizationUrl: string;
+  role?: string;
+  type: string;
+  dates?: string;
+  responsibilities?: string[];
+  description?: string;
+  technicalMetadata?: string[];
+};
+
+export const technicalActivities: { title: string; entries: TechnicalActivity[] } = {
   title: "Student Leadership",
   entries: [
+    {
+      organization: "NYU HPC VIP",
+      organizationUrl:
+        "https://engineering.nyu.edu/research/student-research/vertically-integrated-projects/vip-teams/high-performance-computing",
+      role: "Graduate Student Researcher",
+      type: "Vertically Integrated Projects",
+      description:
+        "Manage the allocation of shared GPU resources across research projects within NYU’s High Performance Computing (HPC) VIP team.",
+    },
     {
       organization: "Delta Force",
       institution: "NIT Trichy",

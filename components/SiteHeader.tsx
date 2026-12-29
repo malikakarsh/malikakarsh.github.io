@@ -1,4 +1,4 @@
-import MobileNavigation from "./MobileNavigation";
+import HeaderNavigation from "./HeaderNavigation";
 import SiteLink from "./SiteLink";
 import { siteChrome, homeContent, homeSections } from "@/data/homepage";
 const enabledIds = new Set(
@@ -17,25 +17,13 @@ export default function SiteHeader() {
         <SiteLink
           className="wordmark"
           href="#home"
-          aria-label="Akarsh Malik - Home"
         >
-          am<span>.</span>
+          <span className="wordmark-monogram" aria-hidden="true">
+            am<span>.</span>
+          </span>
+          Akarsh Malik
         </SiteLink>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <SiteLink key={item.href} href={item.href}>
-              {item.label}
-            </SiteLink>
-          ))}
-        </nav>
-        <div className="header-socials">
-          {siteChrome.socialLinks.map((link) => (
-            <SiteLink href={link.href} key={link.label}>
-              {link.label}
-            </SiteLink>
-          ))}
-        </div>
-        <MobileNavigation
+        <HeaderNavigation
           navigation={navigation}
           socialLinks={siteChrome.socialLinks}
         />

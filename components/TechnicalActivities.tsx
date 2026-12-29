@@ -15,30 +15,37 @@ export default function TechnicalActivities({
         {content.title}
       </h3>
       {content.entries.map((organization) => (
-        <article
-          className="student-organization"
-          key={organization.organization}
-        >
+        <article className="student-organization" key={organization.organization}>
           <h4>
             <SiteLink href={organization.organizationUrl}>
-              {organization.organization} · {organization.institution}
+              {[organization.organization, organization.institution]
+                .filter(Boolean)
+                .join(" · ")}
             </SiteLink>
           </h4>
           <p className="organization-meta">
-            {organization.type} · {organization.dates}
+            {[organization.role, organization.type, organization.dates]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
-          <ul
-            className="organization-responsibilities"
-            aria-label="Leadership responsibilities"
-          >
-            {organization.responsibilities.map((responsibility) => (
-              <li key={responsibility}>{responsibility}</li>
-            ))}
-          </ul>
-          <p className="organization-description">{organization.description}</p>
-          <p className="organization-metadata">
-            {organization.technicalMetadata.join(" · ")}
-          </p>
+          {organization.responsibilities?.length ? (
+            <ul
+              className="organization-responsibilities"
+              aria-label="Leadership responsibilities"
+            >
+              {organization.responsibilities.map((responsibility) => (
+                <li key={responsibility}>{responsibility}</li>
+              ))}
+            </ul>
+          ) : null}
+          {organization.description && (
+            <p className="organization-description">{organization.description}</p>
+          )}
+          {organization.technicalMetadata?.length ? (
+            <p className="organization-metadata">
+              {organization.technicalMetadata.join(" · ")}
+            </p>
+          ) : null}
         </article>
       ))}
     </section>

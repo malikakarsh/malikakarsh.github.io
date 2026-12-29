@@ -46,7 +46,7 @@ export default function Portfolio() {
         Skip to content
       </SiteLink>
       <SiteHeader />
-      <main id="main" className="shell">
+      <main id="main" className="shell" tabIndex={-1}>
         {homeSections
           .filter((section) => section.enabled)
           .map((section) => (
@@ -61,9 +61,8 @@ export default function Portfolio() {
           <SiteLink
             className="wordmark"
             href="#home"
-            aria-label="Akarsh Malik - Home"
           >
-            am<span>.</span>
+            {siteChrome.footer.name}
           </SiteLink>
           <p>{siteChrome.footer.tagline}</p>
         </div>
@@ -74,7 +73,6 @@ export default function Portfolio() {
             </SiteLink>
           ))}
         </div>
-        <span className="mono">{siteChrome.footer.name}</span>
       </footer>
     </>
   );

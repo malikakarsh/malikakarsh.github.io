@@ -17,9 +17,11 @@ export default function SiteHeader() {
         <SiteLink
           className="wordmark"
           href="#home"
-          aria-label="Akarsh Malik - Home"
         >
-          am<span>.</span>
+          <span className="wordmark-monogram" aria-hidden="true">
+            am<span>.</span>
+          </span>
+          Akarsh Malik
         </SiteLink>
         <HeaderNavigation
           navigation={navigation}

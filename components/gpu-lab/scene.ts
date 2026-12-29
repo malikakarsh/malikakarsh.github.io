@@ -16,7 +16,7 @@ void main(){
  float density=noise(p+drift*1.8);
  float region=exp(-length((uv-vec2(.64,.49))*vec2(2.5,3.3)));
  float veil=smoothstep(0.,.12,uv.y)*(1.-smoothstep(.86,1.,uv.y));
- vec3 color=vec3(.05,.13,.075)*density*region*(.24+completion*.1);
+ vec3 color=vec3(.065,.10,.16)*density*region*(.24+completion*.1);
  gl_FragColor=vec4(color*veil,0.);
 }`;
 const latticeVertex = `precision highp float;
@@ -128,7 +128,7 @@ void main(){
  float a=(.045+energy*.14)*(.38+depth*.62);
  if(trace>.5)a=(.22+energy*.24+travelling*.18)*(.38+depth*.62);
  if(kind>1.5&&kind<4.5)a=(.12+energy*.35)*(.55+depth*.45);
- vec3 color=mix(vec3(.18,.43,.27),vec3(.77,.96,.68),clamp(energy*.9+trace*.2,0.,1.));
+ vec3 color=mix(vec3(.22,.34,.51),vec3(.75,.85,.99),clamp(energy*.9+trace*.2,0.,1.));
  a*=(1.+glow*.25)*visibility;
  if(glow>.5)a*=smoothstep(.2,.8,energy);gl_FragColor=vec4(color*a,a);
 }`;
@@ -139,7 +139,7 @@ void main(){
  float core=1.-smoothstep(.15,.45,r);float halo=exp(-r*r*10.)*.22;
  float a=(core+halo)*(.24+energy*.65)*(.4+depth*.6)*visibility;
  if(glow>.5)a*=.25*smoothstep(.35,.9,energy);
- vec3 color=mix(vec3(.56,.81,.49),vec3(.82,.98,.72),clamp(energy,0.,1.));
+ vec3 color=mix(vec3(.55,.69,.89),vec3(.83,.91,1.),clamp(energy,0.,1.));
  gl_FragColor=vec4(color*a,a);
 }`;
 const faceFragment = `precision mediump float;
@@ -148,9 +148,8 @@ void main(){
  float highlight=exp(-dot(faceUV-vec2(.55,.45),faceUV-vec2(.55,.45))*9.);
  bool front=kind<2.5;bool top=kind>2.5&&kind<3.5;
  float a=front?.95:(top?.78:.58);
- // Full-visibility tones reproduce the reference's green luminance bands:
- // luminous front, softer horizontal face, and a darker green side.
- vec3 color=front?mix(vec3(.56,.78,.50),vec3(.80,.98,.70),highlight):(top?vec3(.65,.89,.58):vec3(.50,.77,.47));
+ // The front is brightest, with a softer horizontal face and a darker side.
+ vec3 color=front?mix(vec3(.55,.69,.89),vec3(.83,.91,1.),highlight):(top?vec3(.63,.76,.93):vec3(.44,.57,.76));
  a*=visibility*mix(1.,.12,glow);
  gl_FragColor=vec4(color*a,a);
 }`;

@@ -11,8 +11,8 @@ export const homeContent = {
     name: "AKARSH MALIK",
     role: "/ SOFTWARE ENGINEER · ML SYSTEMS & AGENTIC AI",
     availability: "Open to opportunities",
-    headline: "ML Systems, GPU Kernels & LLM Inference",
-    direction: ["GPU Kernels", "LLM Inference", "Systems"],
+    headline: "ML Systems, GPU Kernels &",
+    headlineAccent: "LLM Inference",
     description:
       "I’m Akarsh, a software engineer focused on GPU kernels, LLM inference, and performance-oriented ML systems, with experience building agentic AI systems and production software.",
     education: "MS Computer Science @ NYU",
@@ -40,7 +40,7 @@ export const homeContent = {
         value: "NYU",
         suffix: "",
         label: "MS Computer Science",
-        href: "#about",
+        href: "#education",
       },
       {
         value: "GPU / ML Systems",
@@ -52,10 +52,7 @@ export const homeContent = {
   },
   featured: {
     id: "work",
-    number: "01",
-    label: "GPU KERNELS & INFERENCE",
     title: "Featured Project",
-    kicker: "GPU KERNELS / INFERENCE RUNTIME",
     project: fastInfer,
     principles: [
       {
@@ -78,8 +75,6 @@ export const homeContent = {
   },
   experience: {
     id: "experience",
-    number: "03",
-    label: "ENGINEERING BACKGROUND",
     title: "Experience",
     description: "Professional experience and selected technical leadership.",
     professionalTitle: "Professional Experience",
@@ -105,8 +100,6 @@ export const homeContent = {
   },
   projects: {
     id: "projects",
-    number: "02",
-    label: "PROJECTS",
     title: "Selected Projects",
     description:
       "Inference optimization, interactive data visualization, and real-time auctions.",
@@ -115,12 +108,9 @@ export const homeContent = {
   },
   algorithms: {
     id: "algorithms",
-    number: "04",
-    label: "ALGORITHMS & PROBLEM SOLVING",
     title: "Algorithms and Problem Solving",
     description:
       "LeetCode Knight with a peak contest rating of 1963. My algorithm practice includes graphs, dynamic programming, trees, and binary search.",
-    topics: ["Graphs", "Dynamic programming", "Trees", "Binary search"],
     rank: "LeetCode Knight",
     rating: "1963",
     ratingLabel: "PEAK CONTEST RATING",
@@ -130,8 +120,6 @@ export const homeContent = {
   },
   notes: {
     id: "notes",
-    number: "05",
-    label: "WRITING",
     title: "Technical Notes",
     description: "Technical findings and benchmark methodology from FastInfer.",
     entries: [
@@ -149,31 +137,26 @@ export const homeContent = {
   },
   about: {
     id: "about",
-    number: "05",
-    label: "BACKGROUND",
     title: "About",
     photo: {
       src: "/profile-current.png",
       alt: "Akarsh Malik",
-      caption: "AKARSH MALIK / NEW YORK",
     },
     paragraphs: [
       "I’m pursuing my master’s in Computer Science at NYU after two years as a Data Scientist at AB InBev. My work includes agentic AI projects using LangGraph and LangChain, alongside interests in distributed systems and LLM orchestration.",
       "I’m currently working on Triton kernels and studying how kernel performance translates to LLM inference latency.",
     ],
-    offClock: {
-      label: "OFF THE CLOCK",
-      lines: ["Running (4:50 min/km) · Hiking · Systems rabbit holes"],
+    interests: {
+      label: "Personal interests",
+      items: ["Running (4:50 min/km)", "Hiking"],
     },
     cta: { label: "Let’s talk", href: links.email },
   },
   education: {
     id: "education",
-    number: "06",
-    label: "EDUCATION",
     title: "Education",
     education: portfolioData.education,
-    skillsLabel: "TECHNICAL SKILLS",
+    skillsLabel: "Technical Skills",
     skills: engineeringToolkit,
   },
 } as const;
@@ -192,6 +175,7 @@ export const homeSections: { type: HomeSectionKey; enabled: boolean }[] = [
 export const siteChrome = {
   navigation: [
     { href: "#work", label: "Work" },
+    { href: "#projects", label: "Projects" },
     { href: "#experience", label: "Experience" },
     { href: "#algorithms", label: "Algorithms" },
     { href: "#about", label: "About" },

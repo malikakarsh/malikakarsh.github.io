@@ -14,24 +14,21 @@ import GPUKernelLab from "./gpu-lab/GPUKernelLab";
 type Content<K extends HomeSectionKey> = (typeof homeContent)[K];
 function SectionHeading({
   id,
-  number,
-  label,
   title,
   description,
   anchor = true,
 }: {
   id: string;
-  number: string;
-  label: string;
   title: string;
   description?: string;
   anchor?: boolean;
 }) {
   return (
-    <div className="section-heading" id={anchor ? id : undefined}>
-      <p className="eyebrow">
-        <span>{number} /</span> {label}
-      </p>
+    <div
+      className="section-heading"
+      id={anchor ? id : undefined}
+      tabIndex={anchor ? -1 : undefined}
+    >
       <h2 id={`${id}-title`}>{title}</h2>
       {description && <p>{description}</p>}
     </div>
@@ -48,7 +45,6 @@ function Tags({ items }: { items: readonly string[] }) {
 }
 function ProjectRow({
   project,
-  index,
 }: {
   project: {
     title: string;
@@ -56,18 +52,14 @@ function ProjectRow({
     tech: readonly string[];
     link: string;
   };
-  index: number;
 }) {
   return (
-    <article className="project-row">
-      <span className="project-number">{String(index).padStart(2, "0")}</span>
-      <div>
-        <h3>
-          <SiteLink href={project.link}>{project.title}</SiteLink>
-        </h3>
-        <p>{project.desc}</p>
-        <Tags items={project.tech} />
-      </div>
+    <article className="project-card">
+      <h3>
+        <SiteLink href={project.link}>{project.title}</SiteLink>
+      </h3>
+      <p>{project.desc}</p>
+      <Tags items={project.tech} />
     </article>
   );
 }
@@ -83,7 +75,13 @@ export function Hero({ content: c }: { content: Content<"hero"> }) {
     </div>
   );
   return (
-    <section className="hero" id={c.id} aria-labelledby={`${c.id}-title`} data-hero-variant={heroVariant}>
+    <section
+      className="hero"
+      id={c.id}
+      tabIndex={-1}
+      aria-labelledby={`${c.id}-title`}
+      data-hero-variant={heroVariant}
+    >
       <HeroBackground variant={heroVariant} />
       <div className="hero-topline">
         <p className="eyebrow">
@@ -96,15 +94,9 @@ export function Hero({ content: c }: { content: Content<"hero"> }) {
       </div>
       <div className="hero-grid">
         <div className="hero-copy">
-          <h1 id={`${c.id}-title`}>{c.headline}</h1>
-          <p className="hero-direction">
-            {c.direction.map((text, index) => (
-              <span className="direction-item" key={text}>
-                {index > 0 && <span aria-hidden="true">·</span>}
-                {text}
-              </span>
-            ))}
-          </p>
+          <h1 id={`${c.id}-title`}>
+            {c.headline} <em>{c.headlineAccent}</em>
+          </h1>
           <p className="hero-description">{c.description}</p>
           <p className="hero-location">
             {c.education} <span>/</span> {c.location}
@@ -113,7 +105,7 @@ export function Hero({ content: c }: { content: Content<"hero"> }) {
             <SiteLink className="button button-primary" href={c.cta.href}>
               {c.cta.label} <span aria-hidden="true">↓</span>
             </SiteLink>
-            <SiteLink className="text-link" href={links.github}>
+            <SiteLink className="button button-secondary" href={links.github}>
               GitHub
             </SiteLink>
           </div>
@@ -143,37 +135,29 @@ export function FeaturedEngineering({
       className="section featured-section"
       aria-labelledby={`${c.id}-title`}
     >
-      <div className="featured-grid" id="fastinfer">
+      <div className="featured-grid" id="fastinfer" tabIndex={-1}>
         <div className="featured-left">
-          <SectionHeading {...c} />
-          <div className="featured-copy">
-          <p className="project-kicker">
-            <span className="small-square" />
-            {c.kicker}
-          </p>
-          <h3>{c.project.title}</h3>
+          <div className="section-heading" id={c.id} tabIndex={-1}>
+            <p className="eyebrow">{c.title}</p>
+            <h2 id={`${c.id}-title`}>{c.project.title}</h2>
+          </div>
           <p className="featured-description">{c.project.description}</p>
           <p className="featured-description">{c.project.evaluation}</p>
           <Tags items={c.project.technologies} />
-          <div className="engineering-principles">
-            {c.principles.map((principle, index) => (
-              <div key={principle.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>
-                  <strong>{principle.title}</strong> {principle.description}
-                </p>
-              </div>
+          <ul className="engineering-principles">
+            {c.principles.map((principle) => (
+              <li key={principle.title}>
+                <strong>{principle.title}</strong> {principle.description}
+              </li>
             ))}
-          </div>
-          <SiteLink className="text-link" href={c.project.link}>
-            {c.cta}
-          </SiteLink>
-          <SiteLink
-            className="text-link project-notes-link"
-            href={c.project.notes.href}
-          >
-            {c.project.notes.label}
-          </SiteLink>
+          </ul>
+          <div className="featured-links">
+            <SiteLink className="text-link" href={c.project.link}>
+              {c.cta}
+            </SiteLink>
+            <SiteLink className="text-link" href={c.project.notes.href}>
+              {c.project.notes.label}
+            </SiteLink>
           </div>
         </div>
         <BenchmarkFigure benchmark={c.project.decodeBenchmark} glass />
@@ -184,7 +168,7 @@ export function FeaturedEngineering({
 export function Experience({ content: c }: { content: Content<"experience"> }) {
   return (
     <section className="section" aria-labelledby={`${c.id}-title`}>
-      <div className="experience-layout" id={c.id}>
+      <div className="experience-layout" id={c.id} tabIndex={-1}>
         <div className="experience-rail">
           <SectionHeading {...c} anchor={false} />
           <div className="experience-glance">
@@ -210,14 +194,11 @@ export function Experience({ content: c }: { content: Content<"experience"> }) {
             >
               {c.professionalTitle}
             </h3>
-            {c.entries.map((job, index) => (
+            {c.entries.map((job) => (
               <article
                 className="experience-entry"
                 key={`${job.company}-${job.role}`}
               >
-                <div className="experience-marker" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </div>
                 <div className="experience-content">
                   <div className="experience-top">
                     <p className="eyebrow company">
@@ -266,12 +247,10 @@ export function SelectedProjects({
 }) {
   return (
     <section className="section" aria-labelledby={`${c.id}-title`}>
-      <div className="projects-heading">
-        <SectionHeading {...c} />
-      </div>
-      <div>
-        {c.entries.map((project, index) => (
-          <ProjectRow key={project.title} project={project} index={index + 1} />
+      <SectionHeading {...c} />
+      <div className="projects-grid">
+        {c.entries.map((project) => (
+          <ProjectRow key={project.title} project={project} />
         ))}
       </div>
       <SiteLink className="text-link more-projects-link" href={c.cta.href}>
@@ -285,7 +264,6 @@ export function Algorithms({ content: c }: { content: Content<"algorithms"> }) {
     <section className="algorithms section" aria-labelledby={`${c.id}-title`}>
       <div>
         <SectionHeading {...c} />
-        <p className="algorithm-topics">{c.topics.join(" / ")}</p>
         <SiteLink className="text-link" href={c.cta.href}>
           {c.cta.label}
         </SiteLink>
@@ -363,22 +341,19 @@ export function About({ content: c }: { content: Content<"about"> }) {
             sizes="(max-width: 700px) 90vw, 360px"
             className="portrait"
           />
-          <p className="eyebrow">{c.photo.caption}</p>
         </div>
         <div>
           <SectionHeading {...c} />
           {c.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <div className="off-clock">
-            <span className="eyebrow">{c.offClock.label}</span>
-            <p>
-              {c.offClock.lines.map((line) => (
-                <span className="off-clock-line" key={line}>
-                  {line}
-                </span>
+          <div className="interests">
+            <h3>{c.interests.label}</h3>
+            <ul className="interest-list" role="list">
+              {c.interests.items.map((interest) => (
+                <li key={interest}>{interest}</li>
               ))}
-            </p>
+            </ul>
           </div>
           <SiteLink className="text-link" href={c.cta.href}>
             {c.cta.label}
@@ -395,7 +370,7 @@ export function Education({ content: c }: { content: Content<"education"> }) {
       className="section education-section"
       aria-labelledby={`${c.id}-title`}
     >
-      <div className="background-grid education-columns">
+      <div className="education-columns">
         <div>
           <SectionHeading {...c} />
           <div className="education-details">
@@ -411,24 +386,23 @@ export function Education({ content: c }: { content: Content<"education"> }) {
             ))}
           </div>
         </div>
-        <div className="skills">
-          <h3 className="eyebrow">{c.skillsLabel}</h3>
-          {c.skills.map((stack) => (
-            <div
-              className={`skill-group${stack.featured ? " skill-group-featured" : ""}`}
-              key={stack.category}
-            >
-              <h4>{stack.category}</h4>
-              <p>
-                {stack.items.map((skill, index) => (
-                  <span key={skill}>
-                    {index > 0 && " / "}
-                    {skill}
-                  </span>
-                ))}
-              </p>
-            </div>
-          ))}
+        <div className="technical-skills">
+          <h3>{c.skillsLabel}</h3>
+          <div className="skill-groups">
+            {c.skills.map((stack) => (
+              <div
+                className={`skill-group${stack.featured ? " skill-group-featured" : ""}`}
+                key={stack.category}
+              >
+                <h4>{stack.category}</h4>
+                <ul className="skill-list" role="list">
+                  {stack.items.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

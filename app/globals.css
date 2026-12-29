@@ -2239,6 +2239,11 @@ a:hover {
   font-size: 18px;
   line-height: 1.4;
 }
+.student-organization + .student-organization {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
 .student-organization .organization-meta {
   font-size: 9px;
   line-height: 1.6;

@@ -347,17 +347,19 @@ export function About({ content: c }: { content: Content<"about"> }) {
           {c.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <div className="interests">
-            <h3>{c.interests.label}</h3>
-            <ul className="interest-list" role="list">
-              {c.interests.items.map((interest) => (
-                <li key={interest}>{interest}</li>
-              ))}
-            </ul>
-          </div>
-          <SiteLink className="text-link" href={c.cta.href}>
+          <SiteLink
+            className="button button-secondary about-contact"
+            href={c.cta.href}
+          >
             {c.cta.label}
           </SiteLink>
+          <section
+            className="about-interests"
+            aria-labelledby="about-interests-title"
+          >
+            <h3 id="about-interests-title">{c.interests.label}</h3>
+            <p>{c.interests.description}</p>
+          </section>
         </div>
       </div>
     </section>

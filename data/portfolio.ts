@@ -58,7 +58,7 @@ export const portfolioData = {
       university: "New York University",
       degree: "M.S. Computer Science",
       duration: "Sep 2025 – May 2027",
-      gpa: "3.88/4",
+      gpa: "3.92/4",
       coursework: [
         "Deep Learning",
         "Machine Learning",

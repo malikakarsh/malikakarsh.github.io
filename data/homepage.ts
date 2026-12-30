@@ -148,9 +148,10 @@ export const homeContent = {
     ],
     interests: {
       label: "Personal interests",
-      items: ["Running (4:50 min/km)", "Hiking"],
+      description:
+        "I enjoy running and hiking. My personal best running pace is 4:50 min/km.",
     },
-    cta: { label: "Let’s talk", href: links.email },
+    cta: { label: "Get in touch", href: links.email },
   },
   education: {
     id: "education",

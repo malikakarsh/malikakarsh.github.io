@@ -100,7 +100,6 @@ a:hover {
 .eyebrow,
 .tags,
 .job-date,
-.employment-type,
 .bar-label,
 .benchmark-unit,
 .lab-metadata {
@@ -805,57 +804,154 @@ a:hover {
   margin-top: 8px;
   color: var(--text);
 }
-.experience-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 80px;
+#experience {
+  width: fit-content;
 }
-.margin-note {
-  font-size: 10px;
-  color: var(--muted);
-  line-height: 1.9;
-  margin-top: 35px;
+#experience:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 5px;
+}
+.professional-experience,
+.student-organizations {
+  margin-top: 32px;
+}
+.experience-subheading {
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.experience-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .experience-entry {
+  --timeline-x: 5px;
+  --timeline-y: 25px;
+  position: relative;
+  display: grid;
+  gap: 7px;
+  padding: 16px 0 22px 24px;
+}
+.experience-entry::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--timeline-x);
+  width: 1px;
+  background: var(--border-strong);
+}
+.experience-entry:first-child::before {
+  inset-block-start: var(--timeline-y);
+}
+.experience-entry:last-child::before {
+  inset-block-end: calc(100% - var(--timeline-y));
+}
+.experience-entry::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--timeline-y);
+  inset-inline-start: var(--timeline-x);
+  width: 11px;
+  height: 11px;
+  translate: calc(-50% + 0.5px) -50%;
+  background: var(--bg);
+  border: 2px solid var(--link);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.experience-entry:first-child::after {
+  background: var(--link);
+}
+.experience-period {
   display: flex;
-  gap: 22px;
-  border-top: 1px solid var(--border);
-  padding: 26px 0;
-}
-.experience-entry:last-child {
-  padding-bottom: 0;
-}
-.experience-content {
-  flex: 1;
-}
-.experience-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.company {
-  color: var(--link);
-  font-size: 10px;
-}
-.employment-type {
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 4px 7px;
-  white-space: nowrap;
-  color: var(--text-secondary);
-}
-.experience-entry h4 {
-  font-size: 23px;
-  letter-spacing: -0.03em;
-  margin-top: 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
 }
 .job-date {
-  font-size: 10px;
+  color: var(--text-secondary);
+}
+.job-type {
+  font-size: 11px;
+}
+.experience-details {
+  min-width: 0;
+}
+.experience-details h4 {
+  font-size: clamp(21px, 2vw, 26px);
+  letter-spacing: -0.03em;
+}
+.experience-company {
+  margin-top: 3px;
+  color: var(--link);
+  font-size: 14px;
+}
+.organization-meta,
+.organization-metadata {
+  margin-top: 7px;
   color: var(--muted);
-  margin-top: 12px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.job-description,
+.job-bullets,
+.organization-description {
+  max-width: 78ch;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.job-bullets {
+  padding-left: 18px;
+}
+.student-organization-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 36px;
+}
+.student-organization {
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.student-organization h4 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.organization-responsibilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+@media (min-width: 761px) {
+  .experience-entry {
+    --timeline-date-width: clamp(9.5rem, 15vw, 12rem);
+    --timeline-x: calc(var(--timeline-date-width) + 23px);
+    --timeline-y: 34px;
+    grid-template-columns: var(--timeline-date-width) minmax(0, 1fr);
+    column-gap: 48px;
+    padding: 20px 0 28px;
+  }
+  .experience-period {
+    flex-direction: column;
+    padding-top: 4px;
+  }
+  .student-organization-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .projects-grid {
   display: grid;
@@ -1301,9 +1397,6 @@ a:hover {
   .featured-grid {
     gap: 34px;
   }
-  .experience-layout {
-    gap: 40px;
-  }
   .algorithms {
     gap: 40px;
   }
@@ -1436,23 +1529,6 @@ a:hover {
   .benchmark {
     padding: 24px;
   }
-  .experience-layout {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .margin-note {
-    display: none;
-  }
-  .experience-entry {
-    padding-block: 25px;
-  }
-  .experience-entry h4 {
-    font-size: 22px;
-  }
-  .experience-top {
-    gap: 12px;
-  }
-
   .algorithms {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -1545,16 +1621,6 @@ a:hover {
   }
 }
 
-.job-description,
-.job-bullets {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.85;
-  margin-top: 16px;
-}
-.job-bullets {
-  padding-left: 18px;
-}
 .hero-performance {
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -1709,12 +1775,6 @@ a:hover {
   font-size: 11px;
   line-height: 1.7;
   margin-top: 14px;
-}
-.experience-entry h4 {
-  font-size: 24px;
-}
-.job-date {
-  font-size: 11px;
 }
 @media (min-width: 1500px) {
   .hero-grid {
@@ -2202,30 +2262,6 @@ a:hover {
   margin-top: 7px;
 }
 
-.experience-subheading {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  font-weight: 500;
-  margin-bottom: 20px;
-}
-.student-organizations {
-  border-top: 1px solid var(--border);
-  margin-top: 36px;
-  padding-top: 28px;
-}
-.student-organization h4 {
-  font-size: 21px;
-  line-height: 1.4;
-  letter-spacing: -0.025em;
-}
-.organization-meta {
-  font-family: var(--font-geist-mono);
-  font-size: 10px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin-top: 9px;
-}
 .organization-activities {
   display: grid;
   gap: 20px;
@@ -2247,127 +2283,6 @@ a:hover {
   margin-top: 24px;
   padding-top: 18px;
   border-top: 1px solid var(--border);
-}
-
-/* Compact student leadership highlight, subordinate to the employment list. */
-.student-organizations {
-  margin-top: 28px;
-  padding: 19px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-.student-organizations > .experience-subheading {
-  font-size: 12px;
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-.student-organization h4 {
-  font-size: 18px;
-  line-height: 1.4;
-}
-.student-organization + .student-organization {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-.student-organization .organization-meta {
-  font-size: 9px;
-  line-height: 1.6;
-  margin-top: 4px;
-}
-.organization-responsibilities {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  gap: 6px 12px;
-  list-style: none;
-  padding: 0;
-  margin: 10px 0 0;
-  font-size: 12px;
-  line-height: 1.6;
-}
-.organization-description {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-  margin-top: 8px;
-}
-.organization-metadata {
-  font-family: var(--font-geist-mono);
-  font-size: 9px;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-top: 6px;
-}
-@media (max-width: 1000px) {
-  .organization-responsibilities {
-    grid-template-columns: 1fr;
-    gap: 3px;
-  }
-}
-
-/* Quiet Experience rail: summaries only, bounded sticky behavior on desktop. */
-.experience-rail {
-  align-self: start;
-}
-.experience-glance {
-  margin-top: 22px;
-  padding: 17px 19px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-.experience-glance > .eyebrow {
-  font-size: 9px;
-  color: var(--muted);
-}
-.experience-glance dl {
-  display: grid;
-  gap: 17px;
-  margin-top: 17px;
-}
-.experience-glance dl > div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 4px;
-}
-.experience-glance dt {
-  font-size: 10px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.experience-glance dd {
-  font-size: 14px;
-  line-height: 1.55;
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin: 0;
-}
-@media (min-width: 761px) {
-  .experience-layout {
-    grid-template-columns: minmax(0, 0.29fr) minmax(0, 0.71fr);
-    gap: 56px;
-  }
-}
-@media (min-width: 761px) and (max-width: 1000px) {
-  .experience-layout {
-    gap: 28px;
-  }
-}
-@media (min-width: 1001px) {
-  .experience-rail {
-    position: sticky;
-    top: calc(var(--nav-height) + 32px);
-  }
-}
-@media (max-width: 760px) {
-  .experience-glance dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .experience-glance dl > div:last-child {
-    grid-column: 1 / -1;
-  }
 }
 
 /* Shared desktop benchmark geometry; keep the paired project row below its header. */
@@ -2552,9 +2467,6 @@ a:hover {
 
 .featured-grid {
   margin-top: 0;
-}
-.experience-layout {
-  align-items: start;
 }
 
 /* Keep the featured result and its explanation in one left-aligned column. */

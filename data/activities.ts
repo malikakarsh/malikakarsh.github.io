@@ -21,7 +21,7 @@ export const technicalActivities: { title: string; entries: TechnicalActivity[] 
       role: "Graduate Student Researcher",
       type: "Vertically Integrated Projects",
       description:
-        "Currently managing: the allocation of shared GPU resources across research projects within NYU’s High Performance Computing (HPC) VIP team.",
+        "Currently managing the allocation of shared GPU resources across research projects within NYU’s High Performance Computing (HPC) VIP team.",
     },
     {
       organization: "Delta Force",

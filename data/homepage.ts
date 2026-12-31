@@ -76,25 +76,15 @@ export const homeContent = {
   experience: {
     id: "experience",
     title: "Experience",
-    description: "Professional experience and selected technical leadership.",
+    description: "ML systems, agentic AI, and backend engineering.",
     professionalTitle: "Professional Experience",
-    glance: {
-      title: "At a glance",
-      items: [
-        { value: "2 years", label: "Professional experience" },
-        { value: "1 full-time · 2 internships", label: "Industry roles" },
-        { value: "ML Systems · Agentic AI · Backend", label: "Primary areas" },
-      ],
-    },
     entries: portfolioData.experience.map((job, index) => ({
       ...job,
       type: index === 0 ? "Full-time" : "Internship",
       location: null as string | null,
       companyUrl: null as string | null,
-      description: "",
       bullets: [] as string[],
       technologies: [] as string[],
-      // TODO: add verified professional accomplishments from source material.
     })),
     studentOrganizations: technicalActivities,
   },

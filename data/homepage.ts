@@ -136,11 +136,49 @@ export const homeContent = {
       "I’m currently working on Triton kernels and studying how kernel performance translates to LLM inference latency.",
     ],
     interests: {
-      label: "Personal interests",
+      label: "Personal Interests",
       description:
         "I enjoy running and hiking. My personal best running pace is 4:50 min/km.",
+      photos: [
+        {
+          src: "/interests/mountain-at-blue-hour.webp",
+          largeSrc: "/interests/mountain-at-blue-hour-large.webp",
+          alt: "A sharp, snow-streaked mountain peak beneath a deep blue sky.",
+          title: "Mountain at blue hour",
+        },
+        {
+          src: "/interests/starlit-ridge.webp",
+          largeSrc: "/interests/starlit-ridge-large.webp",
+          alt: "A dark mountain ridge with a snowy summit beneath a sky full of stars.",
+          title: "Starlit ridge",
+        },
+        {
+          src: "/interests/night-sky-over-peaks.webp",
+          largeSrc: "/interests/night-sky-over-peaks-large.webp",
+          alt: "A field of stars above overlapping mountain silhouettes.",
+          title: "Night sky over the peaks",
+        },
+        {
+          src: "/interests/tent-under-stars.webp",
+          largeSrc: "/interests/tent-under-stars-large.webp",
+          alt: "A tent glows orange and green below a starry sky and a dark mountain ridge.",
+          title: "Tent under the stars",
+        },
+        {
+          src: "/interests/campsite-above-the-valley.webp",
+          largeSrc: "/interests/campsite-above-the-valley-large.webp",
+          alt: "A small tent sits on a grassy campsite overlooking layers of mountains beneath a bright sky.",
+          title: "Campsite above the valley",
+        },
+        {
+          src: "/interests/open-ridgeline.webp",
+          largeSrc: "/interests/open-ridgeline-large.webp",
+          alt: "A hiker stands with arms outstretched on a golden, snow-dusted ridge.",
+          title: "Open ridgeline",
+        },
+      ],
     },
-    cta: { label: "Get in touch", href: links.email },
+    cta: { label: "Let's Connect", href: links.email },
   },
   education: {
     id: "education",

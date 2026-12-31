@@ -169,48 +169,50 @@ export function Experience({ content: c }: { content: Content<"experience"> }) {
   return (
     <section className="section" aria-labelledby={`${c.id}-title`}>
       <SectionHeading {...c} />
-      <section
-        className="professional-experience"
-        aria-labelledby="professional-experience-title"
-      >
-        <h3 id="professional-experience-title" className="experience-subheading">
-          {c.professionalTitle}
-        </h3>
-        <ol className="experience-timeline" role="list">
-          {c.entries.map((job) => (
-            <li className="experience-entry" key={`${job.company}-${job.role}`}>
-              <div className="experience-period">
-                <p className="job-date">{job.duration}</p>
-                <p className="job-type">
-                  {[job.type, job.location].filter(Boolean).join(" · ")}
-                </p>
-              </div>
-              <div className="experience-details">
-                <h4>{job.role}</h4>
-                <p className="experience-company">
-                  {job.companyUrl ? (
-                    <SiteLink href={job.companyUrl}>{job.company}</SiteLink>
-                  ) : (
-                    job.company
+      <div className="experience-columns">
+        <section
+          className="professional-experience"
+          aria-labelledby="professional-experience-title"
+        >
+          <h3 id="professional-experience-title" className="experience-subheading">
+            {c.professionalTitle}
+          </h3>
+          <ol className="experience-timeline" role="list">
+            {c.entries.map((job) => (
+              <li className="experience-entry" key={`${job.company}-${job.role}`}>
+                <div className="experience-period">
+                  <p className="job-date">{job.duration}</p>
+                  <p className="job-type">
+                    {[job.type, job.location].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
+                <div className="experience-details">
+                  <h4>{job.role}</h4>
+                  <p className="experience-company">
+                    {job.companyUrl ? (
+                      <SiteLink href={job.companyUrl}>{job.company}</SiteLink>
+                    ) : (
+                      job.company
+                    )}
+                  </p>
+                  {job.description && (
+                    <p className="job-description">{job.description}</p>
                   )}
-                </p>
-                {job.description && (
-                  <p className="job-description">{job.description}</p>
-                )}
-                {job.bullets.length > 0 && (
-                  <ul className="job-bullets">
-                    {job.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                )}
-                {job.technologies.length > 0 && <Tags items={job.technologies} />}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <TechnicalActivities content={c.studentOrganizations} />
+                  {job.bullets.length > 0 && (
+                    <ul className="job-bullets">
+                      {job.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {job.technologies.length > 0 && <Tags items={job.technologies} />}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <TechnicalActivities content={c.studentOrganizations} />
+      </div>
     </section>
   );
 }

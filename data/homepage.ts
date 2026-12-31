@@ -76,7 +76,6 @@ export const homeContent = {
   experience: {
     id: "experience",
     title: "Experience",
-    description: "ML systems, agentic AI, and backend engineering.",
     professionalTitle: "Professional Experience",
     entries: portfolioData.experience.map((job, index) => ({
       ...job,
@@ -98,7 +97,7 @@ export const homeContent = {
   },
   algorithms: {
     id: "algorithms",
-    title: "Algorithms and Problem Solving",
+    title: "Algorithms & Problem Solving",
     description:
       "LeetCode Knight with a peak contest rating of 1963. My algorithm practice includes graphs, dynamic programming, trees, and binary search.",
     rank: "LeetCode Knight",

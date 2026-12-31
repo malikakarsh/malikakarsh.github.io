@@ -168,75 +168,49 @@ export function FeaturedEngineering({
 export function Experience({ content: c }: { content: Content<"experience"> }) {
   return (
     <section className="section" aria-labelledby={`${c.id}-title`}>
-      <div className="experience-layout" id={c.id} tabIndex={-1}>
-        <div className="experience-rail">
-          <SectionHeading {...c} anchor={false} />
-          <div className="experience-glance">
-            <p className="eyebrow">{c.glance.title}</p>
-            <dl>
-              {c.glance.items.map((item) => (
-                <div key={item.label}>
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-        <div className="experience-list">
-          <section
-            className="professional-experience"
-            aria-labelledby="professional-experience-title"
-          >
-            <h3
-              id="professional-experience-title"
-              className="experience-subheading"
-            >
-              {c.professionalTitle}
-            </h3>
-            {c.entries.map((job) => (
-              <article
-                className="experience-entry"
-                key={`${job.company}-${job.role}`}
-              >
-                <div className="experience-content">
-                  <div className="experience-top">
-                    <p className="eyebrow company">
-                      {job.companyUrl ? (
-                        <SiteLink href={job.companyUrl}>{job.company}</SiteLink>
-                      ) : (
-                        job.company
-                      )}
-                    </p>
-                    <span className="employment-type">
-                      {job.type.toUpperCase()}
-                    </span>
-                  </div>
-                  <h4>{job.role}</h4>
-                  <p className="job-date">
-                    {job.duration}
-                    {job.location && ` / ${job.location}`}
-                  </p>
-                  {job.description && (
-                    <p className="job-description">{job.description}</p>
+      <SectionHeading {...c} />
+      <section
+        className="professional-experience"
+        aria-labelledby="professional-experience-title"
+      >
+        <h3 id="professional-experience-title" className="experience-subheading">
+          {c.professionalTitle}
+        </h3>
+        <ol className="experience-timeline" role="list">
+          {c.entries.map((job) => (
+            <li className="experience-entry" key={`${job.company}-${job.role}`}>
+              <div className="experience-period">
+                <p className="job-date">{job.duration}</p>
+                <p className="job-type">
+                  {[job.type, job.location].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+              <div className="experience-details">
+                <h4>{job.role}</h4>
+                <p className="experience-company">
+                  {job.companyUrl ? (
+                    <SiteLink href={job.companyUrl}>{job.company}</SiteLink>
+                  ) : (
+                    job.company
                   )}
-                  {job.bullets.length > 0 && (
-                    <ul className="job-bullets">
-                      {job.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {job.technologies.length > 0 && (
-                    <Tags items={job.technologies} />
-                  )}
-                </div>
-              </article>
-            ))}
-          </section>
-          <TechnicalActivities content={c.studentOrganizations} />
-        </div>
-      </div>
+                </p>
+                {job.description && (
+                  <p className="job-description">{job.description}</p>
+                )}
+                {job.bullets.length > 0 && (
+                  <ul className="job-bullets">
+                    {job.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+                {job.technologies.length > 0 && <Tags items={job.technologies} />}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <TechnicalActivities content={c.studentOrganizations} />
     </section>
   );
 }

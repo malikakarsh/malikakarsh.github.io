@@ -1,4 +1,4 @@
-// Content preserved from the original portfolio. Role accomplishments need resume verification.
+// Profile and career content for the portfolio.
 export const portfolioData = {
   profile: {
     initials: "AM",
@@ -27,18 +27,24 @@ export const portfolioData = {
       role: "Data Scientist",
       company: "AB InBev",
       duration: "Aug 2023 - Aug 2025",
+      description:
+        "Built an LLM-powered NL-to-SQL agent that routed procurement questions to parameterized stored procedures. Redesigned a document RAG pipeline to cut latency by 30% and improve table extraction accuracy by 35%.",
       active: true,
     },
     {
       role: "Data Analyst Intern",
       company: "AB InBev",
       duration: "Jun - Jul 2022",
+      description:
+        "Built Delta Lake tables from 1M+ records across 10+ SAP sources, enabling sub-second inventory queries. Used a random forest and SHAP to identify the top three employee concerns from survey data.",
       active: false,
     },
     {
       role: "Software Developer Intern",
       company: "Quantale",
       duration: "Sep - Nov 2021",
+      description:
+        "Tuned Elasticsearch queries and index mappings for watchlist and portfolio search, cutting latency by 25%. Containerized the Node.js backend with Docker and automated data collection from Telegram and Reddit.",
       active: false,
     },
   ],

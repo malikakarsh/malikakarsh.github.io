@@ -1,5 +1,6 @@
 import ExternalArrow from "./ExternalArrow";
 import TechnicalActivities from "./TechnicalActivities";
+import InterestPhotoGallery from "./InterestPhotoGallery";
 import BenchmarkGrid from "./BenchmarkGrid";
 import SiteLink from "./SiteLink";
 import Image from "next/image";
@@ -329,15 +330,13 @@ export function About({ content: c }: { content: Content<"about"> }) {
           >
             {c.cta.label}
           </SiteLink>
-          <section
-            className="about-interests"
-            aria-labelledby="about-interests-title"
-          >
-            <h3 id="about-interests-title">{c.interests.label}</h3>
-            <p>{c.interests.description}</p>
-          </section>
         </div>
       </div>
+      <InterestPhotoGallery
+        title={c.interests.label}
+        description={c.interests.description}
+        photos={c.interests.photos}
+      />
     </section>
   );
 }

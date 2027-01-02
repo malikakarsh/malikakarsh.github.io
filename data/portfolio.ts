@@ -53,7 +53,7 @@ export const portfolioData = {
     peakRating: "1,963",
     level: "Knight",
     globalRanking: "27,015",
-    topPercentage: "Top 3.12% World Wide",
+    topPercentage: "Top 3.5% worldwide",
     badgeImage: "/knight.png",
     totalUsers: "878,193",
     attended: 70,

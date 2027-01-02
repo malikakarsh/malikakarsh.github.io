@@ -3,7 +3,7 @@ import { useState } from "react";
 import { links } from "@/data/portfolio";
 
 const destinations: Record<string, string> = {
-  projects: "#work",
+  projects: "#fastinfer",
   kernels: "#fastinfer",
   experience: "#experience",
   leetcode: "#algorithms",

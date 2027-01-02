@@ -136,12 +136,9 @@ export function FeaturedEngineering({
       className="section featured-section"
       aria-labelledby={`${c.id}-title`}
     >
-      <div className="featured-grid" id="fastinfer" tabIndex={-1}>
+      <div className="featured-grid" id={c.id} tabIndex={-1}>
         <div className="featured-left">
-          <div className="section-heading" id={c.id} tabIndex={-1}>
-            <p className="eyebrow">{c.title}</p>
-            <h2 id={`${c.id}-title`}>{c.project.title}</h2>
-          </div>
+          <SectionHeading id={c.id} title={c.project.title} anchor={false} />
           <p className="featured-description">{c.project.description}</p>
           <p className="featured-description">{c.project.evaluation}</p>
           <Tags items={c.project.technologies} />

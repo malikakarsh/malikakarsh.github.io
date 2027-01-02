@@ -17,7 +17,7 @@ export const homeContent = {
       "I’m Akarsh, a software engineer focused on GPU kernels, LLM inference, and performance-oriented ML systems, with experience building agentic AI systems and production software.",
     education: "MS Computer Science @ NYU",
     location: "New York",
-    cta: { label: "Explore my work", href: "#work" },
+    cta: { label: "Explore projects", href: "#fastinfer" },
     performance: {
       title: "FastInfer",
       subtitle: "Triton / PyTorch / GPU Kernels",
@@ -51,8 +51,7 @@ export const homeContent = {
     ],
   },
   featured: {
-    id: "work",
-    title: "Featured Project",
+    id: "fastinfer",
     project: fastInfer,
     principles: [
       {
@@ -103,7 +102,7 @@ export const homeContent = {
     rank: "LeetCode Knight",
     rating: "1963",
     ratingLabel: "PEAK CONTEST RATING",
-    ranking: "Top 3.22% worldwide",
+    ranking: portfolioData.leetcode.topPercentage,
     badge: "/knight.png",
     cta: { label: "View LeetCode profile", href: links.leetcode },
   },
@@ -197,17 +196,16 @@ export const homeSections: { type: HomeSectionKey; enabled: boolean }[] = [
   { type: "experience", enabled: true },
   { type: "algorithms", enabled: true },
   { type: "notes", enabled: false },
-  { type: "about", enabled: true },
   { type: "education", enabled: true },
+  { type: "about", enabled: true },
 ];
 export const siteChrome = {
   navigation: [
-    { href: "#work", label: "Work" },
-    { href: "#projects", label: "Projects" },
+    { href: "#fastinfer", label: "Projects" },
     { href: "#experience", label: "Experience" },
     { href: "#algorithms", label: "Algorithms" },
-    { href: "#about", label: "About" },
     { href: "#education", label: "Education" },
+    { href: "#about", label: "About" },
   ],
   socialLinks: [
     { label: "GitHub", href: links.github },

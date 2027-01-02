@@ -2,7 +2,7 @@
 
 :root {
   --nav-height: 73px;
-  --bg: #111318;
+  --bg: #0a0b0e;
   --surface: #1a1e26;
   --panel: #171a21;
   --panel-raised: #202530;
@@ -814,8 +814,17 @@ a:hover {
 .experience-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "professional"
+    "leadership";
   gap: 32px;
   margin-top: 32px;
+}
+.experience-columns > .professional-experience {
+  grid-area: professional;
+}
+.experience-columns > .student-organizations {
+  grid-area: leadership;
 }
 .experience-subheading {
   margin-bottom: 12px;
@@ -959,14 +968,15 @@ a:hover {
 }
 @media (min-width: 960px) {
   .experience-columns {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    grid-template-areas: "leadership professional";
     column-gap: clamp(28px, 3vw, 44px);
   }
   .experience-timeline {
     border-block-start: 1px solid var(--border);
   }
   .experience-columns > .student-organizations {
-    padding-inline-start: clamp(22px, 2.5vw, 32px);
+    padding-inline-end: clamp(22px, 2.5vw, 32px);
   }
 }
 .projects-grid {

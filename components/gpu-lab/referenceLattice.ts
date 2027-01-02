@@ -2,9 +2,19 @@
  * cubes, and four curved data paths. Independent cells fade at changing lattice
  * locations; they never move as fixed columns.
  */
-export type LatticeLayout = { width: number; height: number; contentLeft: number; contentWidth: number; compact: boolean };
+export type LatticeLayout = {
+  width: number;
+  height: number;
+  contentLeft: number;
+  contentWidth: number;
+  compact: boolean;
+  instrument?: boolean;
+};
 export const CUBE_SIZE = .24;
 export function latticeViewport(layout: LatticeLayout) {
+  if (layout.instrument) {
+    return { top: layout.height * .04, height: layout.height * .78 };
+  }
   // Keep the three projected axis scales proportional at every viewport width.
   const height = Math.min(layout.height, layout.contentWidth * (layout.compact ? .85 : .46));
   return { top: layout.compact ? 56 : (layout.height - height) * .5, height };

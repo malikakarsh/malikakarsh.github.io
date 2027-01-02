@@ -206,7 +206,9 @@ export function createScene(canvas: HTMLCanvasElement) {
   }
   return {
     resize(next: SceneLayout) {
-      layout = next; ratio = Math.min(devicePixelRatio || 1, next.compact ? 1 : 1.25);
+      layout = next;
+      const maxPixelRatio = next.instrument ? 1.5 : (next.compact ? 1 : 1.25);
+      ratio = Math.min(devicePixelRatio || 1, maxPixelRatio);
       canvas.width = Math.round(next.width * ratio); canvas.height = Math.round(next.height * ratio); gl.viewport(0, 0, canvas.width, canvas.height);
       if (compact !== next.compact) {
         compact = next.compact; for (const b of [vertices, edges, faces]) if (b) { gl.deleteBuffer(b); buffers.splice(buffers.indexOf(b), 1); }

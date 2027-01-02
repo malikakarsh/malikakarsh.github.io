@@ -34,7 +34,7 @@ export const portfolioData = {
     {
       role: "Data Analyst Intern",
       company: "AB InBev",
-      duration: "Jun - Jul 2022",
+      duration: "Jun 2022 - Jul 2022",
       description:
         "Built Delta Lake tables from 1M+ records across 10+ SAP sources, enabling sub-second inventory queries. Used a random forest and SHAP to identify the top three employee concerns from survey data.",
       active: false,
@@ -42,7 +42,7 @@ export const portfolioData = {
     {
       role: "Software Developer Intern",
       company: "Quantale",
-      duration: "Sep - Nov 2021",
+      duration: "Sep 2021 - Nov 2021",
       description:
         "Tuned Elasticsearch queries and index mappings for watchlist and portfolio search, cutting latency by 25%. Containerized the Node.js backend with Docker and automated data collection from Telegram and Reddit.",
       active: false,

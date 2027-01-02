@@ -40,8 +40,10 @@ export default function HeroGPUEnvironment() {
 
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    const mobile = matchMedia("(max-width: 760px)");
     const layers = [surface, fallback.current, shield.current];
     const stats = hero.querySelector(".credibility");
+    const instrument = hero.querySelector("[data-gpu-instrument]");
     const initialBounds = hero.getBoundingClientRect();
     const pointer = { x: 0, y: 0 };
     const target = { x: 0, y: 0 };
@@ -60,28 +62,47 @@ export default function HeroGPUEnvironment() {
     const updateLayout = () => {
       const bounds = hero.getBoundingClientRect();
       const statsTop = stats?.getBoundingClientRect().top ?? bounds.bottom;
-      const next = {
-        width: document.documentElement.clientWidth,
-        height: Math.max(1, statsTop - bounds.top),
-        contentLeft: bounds.left,
-        contentWidth: bounds.width,
-        compact: bounds.width < 600,
-      };
+      const card = mobile.matches ? instrument?.getBoundingClientRect() : undefined;
+      const next: SceneLayout = card
+        ? {
+            width: card.width,
+            height: card.height,
+            contentLeft: -card.width * .045,
+            contentWidth: card.width,
+            compact: true,
+            instrument: true,
+          }
+        : {
+            width: document.documentElement.clientWidth,
+            height: Math.max(1, statsTop - bounds.top),
+            contentLeft: bounds.left,
+            contentWidth: bounds.width,
+            compact: bounds.width < 600,
+          };
+      const left = card ? card.left - bounds.left : -bounds.left;
+      const top = card ? card.top - bounds.top : 0;
+      for (const layer of layers) {
+        if (!layer) continue;
+        layer.style.left = `${left}px`;
+        layer.style.top = `${top}px`;
+      }
       if (
         layout?.width === next.width &&
         layout.height === next.height &&
         layout.contentLeft === next.contentLeft &&
         layout.contentWidth === next.contentWidth &&
+        layout.instrument === next.instrument &&
         pixelRatio === window.devicePixelRatio
       ) return;
 
       layout = next;
       pixelRatio = window.devicePixelRatio;
+      fallback.current?.setAttribute("viewBox", card ? "0 32 1000 550" : "0 0 1000 500");
+      fallback.current?.setAttribute("preserveAspectRatio", card ? "none" : "xMidYMid meet");
       for (const layer of layers) {
         if (!layer) continue;
         layer.style.height = `${next.height}px`;
         layer.style.width = `${next.width}px`;
-        layer.style.left = `${-next.contentLeft}px`;
         layer.style.setProperty("--scene-right", `${bounds.right}px`);
       }
       if (scene && !lost) scene.resize(next);
@@ -159,6 +180,7 @@ export default function HeroGPUEnvironment() {
     });
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
     sizes.observe(hero);
+    if (instrument) sizes.observe(instrument);
     observer.observe(hero);
     scheduleFrame();
     document.addEventListener("visibilitychange", sync);

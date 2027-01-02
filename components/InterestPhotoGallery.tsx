@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 
 type InterestPhoto = {
   src: string;
@@ -10,6 +10,23 @@ type InterestPhoto = {
   alt: string;
   title: string;
 };
+
+const iconPaths = {
+  previous: "M15 5l-7 7 7 7",
+  next: "M9 5l7 7-7 7",
+  play: "M9 5l10 7-10 7z",
+  pause: "M9 5v14m6-14v14",
+  expand: "M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5",
+  close: "M6 6l12 12M6 18L18 6",
+};
+
+function GalleryIcon({ name }: { name: keyof typeof iconPaths }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none">
+      <path d={iconPaths[name]} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function moveCards(track: HTMLUListElement | null, direction: number) {
   const first = track?.children[0];
@@ -44,6 +61,7 @@ export default function InterestPhotoGallery({
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const activePhoto = activeIndex === null ? null : photos[activeIndex];
 
   useEffect(() => {
@@ -81,10 +99,11 @@ export default function InterestPhotoGallery({
     setPlaying(false);
     setActiveIndex(index);
     dialog.current?.showModal();
-    closeButton.current?.focus();
+    closeButton.current?.focus({ preventScroll: true });
   }
 
   function closePhoto() {
+    swipeStart.current = null;
     setActiveIndex(null);
     opener.current?.focus({ preventScroll: true });
   }
@@ -107,34 +126,29 @@ export default function InterestPhotoGallery({
     }
   }
 
+  function startSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch") return;
+    swipeStart.current = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+  }
+
+  function finishSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch" || !event.isPrimary || !swipeStart.current) return;
+    const { x, y } = swipeStart.current;
+    swipeStart.current = null;
+    const dx = event.clientX - x;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(event.clientY - y) * 1.4) {
+      step(dx < 0 ? 1 : -1);
+    }
+  }
+
   return (
     <section
       className="about-interests"
       id="personal-interests"
       aria-labelledby="about-interests-title"
     >
-      <div className="interest-gallery-header">
-        <div>
-          <h3 id="about-interests-title">{title}</h3>
-          <p>{description}</p>
-        </div>
-        <div className="interest-gallery-controls" role="group" aria-label="Photo gallery controls">
-          <button
-            className="interest-playback"
-            type="button"
-            aria-label={playing ? "Pause sliding photos" : "Play sliding photos"}
-            onClick={() => setPlaying((current) => !current)}
-          >
-            <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
-          </button>
-          <button type="button" aria-label="Scroll to previous photo" onClick={() => stepTrack(-1)}>
-            <span aria-hidden="true">←</span>
-          </button>
-          <button type="button" aria-label="Scroll to next photo" onClick={() => stepTrack(1)}>
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
+      <h3 id="about-interests-title">{title}</h3>
+      <p>{description}</p>
       <ul
         className="interest-photos"
         role="list"
@@ -156,11 +170,27 @@ export default function InterestPhotoGallery({
               onClick={(event) => openPhoto(index, event.currentTarget)}
             >
               <Image src={photo.src} alt={photo.alt} width={840} height={630} />
-              <span className="interest-photo-expand" aria-hidden="true">↗</span>
+              <span className="interest-photo-expand"><GalleryIcon name="expand" /></span>
             </button>
           </li>
         ))}
       </ul>
+      <div className="interest-gallery-controls" role="group" aria-label="Photo gallery controls">
+        <button
+          className="interest-playback"
+          type="button"
+          aria-label={playing ? "Pause sliding photos" : "Play sliding photos"}
+          onClick={() => setPlaying((current) => !current)}
+        >
+          <GalleryIcon name={playing ? "pause" : "play"} />
+        </button>
+        <button type="button" aria-label="Scroll to previous photo" onClick={() => stepTrack(-1)}>
+          <GalleryIcon name="previous" />
+        </button>
+        <button type="button" aria-label="Scroll to next photo" onClick={() => stepTrack(1)}>
+          <GalleryIcon name="next" />
+        </button>
+      </div>
 
       <dialog
         className="interest-lightbox"
@@ -172,8 +202,26 @@ export default function InterestPhotoGallery({
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
       >
-        <figure>
-          <div className="interest-lightbox-frame">
+        <div className="interest-lightbox-toolbar">
+          <span className="interest-lightbox-position">
+            {activeIndex !== null ? `${activeIndex + 1} / ${photos.length}` : null}
+          </span>
+          <button
+            type="button"
+            ref={closeButton}
+            aria-label="Close photo viewer"
+            onClick={() => dialog.current?.close()}
+          >
+            <GalleryIcon name="close" />
+          </button>
+        </div>
+        <figure className="interest-lightbox-photo">
+          <div
+            className="interest-lightbox-frame"
+            onPointerDown={startSwipe}
+            onPointerUp={finishSwipe}
+            onPointerCancel={() => { swipeStart.current = null; }}
+          >
             {activePhoto && (
               <Image
                 src={activePhoto.largeSrc}
@@ -181,37 +229,24 @@ export default function InterestPhotoGallery({
                 width={2048}
                 height={1536}
                 loading="eager"
+                draggable={false}
               />
             )}
           </div>
           <figcaption className="interest-lightbox-caption">
-            <span id="interest-lightbox-title" aria-live="polite" aria-atomic="true">
+            <span className="sr-only" id="interest-lightbox-title" aria-live="polite" aria-atomic="true">
               {activePhoto?.title ?? "Hiking photos"}
             </span>
             <div className="interest-lightbox-controls">
-              {activeIndex !== null && (
-                <span className="interest-lightbox-position">
-                  {activeIndex + 1} / {photos.length}
-                </span>
-              )}
               <button type="button" aria-label="Previous photo" onClick={() => step(-1)}>
-                <span aria-hidden="true">←</span>
+                <GalleryIcon name="previous" />
               </button>
               <button type="button" aria-label="Next photo" onClick={() => step(1)}>
-                <span aria-hidden="true">→</span>
+                <GalleryIcon name="next" />
               </button>
             </div>
           </figcaption>
         </figure>
-        <button
-          className="interest-lightbox-close"
-          type="button"
-          ref={closeButton}
-          aria-label="Close photo viewer"
-          onClick={() => dialog.current?.close()}
-        >
-          <span aria-hidden="true">×</span>
-        </button>
       </dialog>
     </section>
   );

@@ -60,7 +60,15 @@
 }
 @media (max-width: 760px) {
   .lab { height: auto; max-width: none; justify-self: stretch; }
-  .instrument { position: relative; width: 100%; bottom: auto; right: auto; padding: 18px 20px 0; }
+  .instrument {
+    --benchmark-glass: linear-gradient(112deg, #1a222ff5, #171e2bba 38%, #1017255c);
+    position: relative;
+    width: 100%;
+    bottom: auto;
+    right: auto;
+    padding: 18px 20px 0;
+    backdrop-filter: none;
+  }
   .result { margin-top: 9px; }
   .result strong { font-size: 28px; }
   .latencies { margin-top: 12px; }
@@ -90,5 +98,12 @@
 }
 .surfaceFallback { height: calc(100% - 100px); }
 @media (max-width: 760px) {
-  .readability { background: radial-gradient(ellipse at 38% 25%, color-mix(in srgb, var(--bg) 79%, transparent), color-mix(in srgb, var(--bg) 40%, transparent) 30%, transparent 64%); }
+  .environment {
+    border-radius: 7px;
+    mask-image:
+      linear-gradient(to right, transparent 22%, #000a 43%, black 68%, black 92%, transparent),
+      linear-gradient(to bottom, transparent, black 9%, black 65%, transparent 88%);
+  }
+  .environment:not([style]) { visibility: hidden; }
+  .readability { display: none; }
 }
